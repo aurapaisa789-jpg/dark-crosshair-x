@@ -1,1 +1,0 @@
-(()=>{const s=document.getElementById('sim-stage');document.getElementById('sim-boxes')?.addEventListener('change',e=>s.classList.toggle('no-boxes',!e.target.checked));document.getElementById('sim-labels')?.addEventListener('change',e=>s.classList.toggle('no-labels',!e.target.checked));})();
