@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07070d">
+  <title>DARK DEMON X – OMEGA HUD • AIM CONTROL</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">DX</span>
+    <div>
+      <h1>DARK DEMON X</h1>
+      <small>OMEGA HUD • AIM CONTROL</small>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- DASHBOARD -->
+  <section id="dashboard" class="view active">
+    <div class="card hero">
+      <h2>Command center</h2>
+      <p>Personal gaming HUD, crosshair tools and aim practice. Settings stay on this device.</p>
+    </div>
+
+    <div class="card"><div class="section-kicker">ANDROID OVERLAY</div><h3>Floating HUD</h3><p class="muted">Movable M crosshair and DX control bubble over other apps. Android permission required.</p><div class="overlay-actions"><button class="btn primary" id="overlay-enable">Enable overlay</button><button class="btn" id="overlay-hide">Hide overlay</button></div><p class="muted" id="overlay-status">Overlay not enabled</p></div><div class="cards">
+      <button class="feature" data-go="crosshair" style="--c:#00f0ff">
+        <b>Crosshair</b><span>22 designs · custom colors</span>
+      </button>
+      <button class="feature" data-go="sensitivity" style="--c:#a855f7">
+        <b>Sensitivity</b><span>6 sliders · 4 presets</span>
+      </button>
+      <button class="feature" data-go="training" style="--c:#ff2e5b"><b>Aim training</b><span>Headshot, moving, reaction</span></button>
+      <button class="feature" data-go="simulator" style="--c:#39ff88"><b>ESP training demo</b><span>Practice targets only</span></button>
+    </div>
+
+    <div class="card">
+      <h3>Personal bests</h3>
+      <div class="stats">
+        <div class="stat" style="border-color:#00f0ff"><b id="b-score">0</b><span>Best training score</span></div>
+        <div class="stat" style="border-color:#a855f7"><b id="b-acc">0%</b><span>Best accuracy</span></div>
+        <div class="stat" style="border-color:#39ff88"><b id="b-react">—</b><span>Fastest reaction</span></div>
+        <div class="stat" style="border-color:#ff2e5b"><b id="b-favs">0</b><span>Saved crosshairs</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Quick presets</h3>
+      <div class="chips" id="dash-presets"></div>
+      <p class="muted">Presets set all six sensitivity sliders at once.</p>
+    </div>
+
+    <button class="btn danger wide" id="reset-all">Reset all settings</button>
+    <p class="muted disclaimer">Unofficial fan tool. Not affiliated with Garena or Free Fire. It does not read, change or connect to the game.</p>
+  </section>
+
+  <!-- CROSSHAIR -->
+  <section id="crosshair" class="view">
+    <h2 class="title">Crosshair</h2>
+    <div class="preview" id="preview" aria-label="Crosshair preview"></div>
+
+    <div class="card">
+      <div class="row">
+        <div class="row-head"><label for="cross-size">Size</label><output id="size-out"></output></div>
+        <input type="range" id="cross-size" min="8" max="64" value="24">
+      </div>
+      <div class="row-head"><span>Color</span></div>
+      <div class="swatches" id="swatches"></div>
+      <label class="custom">Custom
+        <input type="color" id="custom-color" value="#00f0ff" aria-label="Custom color">
+      </label>
+    </div>
+
+    <h3 class="sub">Designs</h3>
+    <div class="grid-designs" id="design-grid"></div>
+
+    <div class="actions">
+      <button class="btn primary" id="save-fav">Save favorite</button>
+      <button class="btn danger" id="reset-cross">Reset</button>
+    </div>
+
+    <h3 class="sub">Favorites</h3>
+    <div class="card" id="fav-list"></div>
+  </section>
+
+  <!-- SENSITIVITY -->
+  <section id="sensitivity" class="view">
+    <h2 class="title">Sensitivity</h2>
+    <div class="chips" id="sens-presets"></div>
+    <div class="card" id="sens-rows"></div>
+    <div class="actions">
+      <button class="btn primary" id="save-sens">Save</button>
+      <button class="btn danger" id="reset-sens">Reset</button>
+    </div>
+    <p class="muted">These are your own notes for this device. Enter the matching values in the game's settings yourself.</p>
+  </section>
+
+  <!-- TRAINING -->
+  <section id="training" class="view">
+    <h2 class="title">Aim training</h2>
+    <div class="chips">
+      <button class="chip on" data-mode="head">Headshot</button>
+      <button class="chip" data-mode="move">Moving target</button>
+    </div>
+
+    <div class="card hud">
+      <div><b id="tr-time">30s</b><span>Time</span></div>
+      <div><b id="tr-score">0</b><span>Score</span></div>
+      <div><b id="tr-hits">0</b><span>Hits</span></div>
+      <div><b id="tr-acc">0%</b><span>Accuracy</span></div>
+    </div>
+
+    <div class="arena" id="arena">
+      <div class="arena-hint" id="arena-hint"></div>
+    </div>
+    <div class="actions">
+      <button class="btn primary" id="tr-start">Start round</button>
+    </div>
+
+    <h3 class="sub">Reaction time</h3>
+    <div class="reac" id="reac" role="button" tabindex="0"></div>
+    <p class="muted">Average of your last 5: <output id="rx-avg">—</output></p>
+  </section>
+
+<section id="simulator" class="view"><h2 class="title">ESP Training Simulator</h2><p class="muted">Generated practice targets only. This does not detect real players or read game content.</p><div class="sim-stage" id="sim-stage"><span class="sim-tag">SIMULATION ONLY</span><div class="sim-target t1"><i></i><b>TRAINING TARGET</b><small>12 m · practice</small></div><div class="sim-target t2"><i></i><b>TRAINING TARGET</b><small>24 m · practice</small></div><div class="sim-target t3"><i></i><b>TRAINING TARGET</b><small>08 m · practice</small></div></div><div class="card"><label class="toggle-row">Target boxes <input type="checkbox" checked id="sim-boxes"></label><label class="toggle-row">Distance labels <input type="checkbox" checked id="sim-labels"></label></div></section></main>
+
+<nav class="tabbar" aria-label="Main">
+  <button class="on" data-go="dashboard">Home</button>
+  <button data-go="crosshair">Crosshair</button>
+  <button data-go="sensitivity">Sensitivity</button>
+  <button data-go="training">Training</button><button data-go="simulator">Demo</button>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/core.js"></script>
+<script src="js/crosshair.js"></script>
+<script src="js/sensitivity.js"></script>
+<script src="js/training.js"></script>
+<script src="js/dashboard.js"></script><script src="js/overlay.js"></script><script src="js/simulator.js"></script>
+</body>
+</html>
